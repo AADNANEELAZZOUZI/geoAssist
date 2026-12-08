@@ -6,4 +6,9 @@ const login = asyncHandler(async (req, res) => {
   res.status(200).json(result);
 });
 
-module.exports = { login };
+const me = asyncHandler(async (req, res) => {
+  const user = await authService.getProfile(req.user.id);
+  res.status(200).json({ user });
+});
+
+module.exports = { login, me };

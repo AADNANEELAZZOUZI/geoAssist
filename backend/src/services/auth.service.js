@@ -32,4 +32,12 @@ const login = async (email, password) => {
   return { token, user: toPublicUser(user) };
 };
 
-module.exports = { login, toPublicUser };
+const getProfile = async (userId) => {
+  const user = await User.findById(userId);
+  if (!user) {
+    throw new AppError('Utilisateur introuvable', 404);
+  }
+  return toPublicUser(user);
+};
+
+module.exports = { login, toPublicUser, getProfile };
