@@ -2,13 +2,7 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');
 
 
-const pointSchema = new mongoose.Schema(
-  {
-    type: { type: String, enum: ['Point'], required: true },
-    coordinates: { type: [Number], required: true },
-  },
-  { _id: false }
-);
+const pointSchema = require('./schemas/pointSchema');
 
 const userSchema = new mongoose.Schema({
   nom: { type: String, required: [true, 'Le nom est obligatoire'], trim: true },
