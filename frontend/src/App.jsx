@@ -5,6 +5,7 @@ import ClientLayout from './layouts/ClientLayout';
 import TechnicienLayout from './layouts/TechnicienLayout';
 import ClientHome from './pages/client/ClientHome';
 import TechnicienHome from './pages/technicien/TechnicienHome';
+import SitesPage from './pages/client/SitesPage';
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
         }
       >
         <Route index element={<ClientHome />} />
+        <Route path="sites" element={<SitesPage />} />
       </Route>
 
       <Route
