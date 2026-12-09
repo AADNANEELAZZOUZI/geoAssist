@@ -2,14 +2,18 @@ const express = require('express');
 const cors = require('cors');
 const { notFound, errorHandler } = require('./middlewares/error.middleware');
 const authRoutes = require('./routes/auth.routes');
+const secteurRoutes = require('./routes/secteur.routes');
+const siteRoutes = require('./routes/site.routes');
 const app = express();
 
 app.use(cors({ origin: process.env.CLIENT_URL }));
 app.use(express.json());
-
-// Routes ici
+    
+//les Routes==============================
 app.use('/api/auth', authRoutes);
-// app.use('/api/users', userRoutes);
+app.use('/api/secteurs', secteurRoutes);
+app.use('/api/sites', siteRoutes);
+//========================================
 
 app.use(notFound);
 app.use(errorHandler);
