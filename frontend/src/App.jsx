@@ -1,0 +1,39 @@
+import { Navigate, Route, Routes } from 'react-router-dom';
+import ProtectedRoute from './components/ProtectedRoute';
+import LoginPage from './pages/LoginPage';
+import ClientLayout from './layouts/ClientLayout';
+import TechnicienLayout from './layouts/TechnicienLayout';
+import ClientHome from './pages/client/ClientHome';
+import TechnicienHome from './pages/technicien/TechnicienHome';
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+
+      <Route
+        path="/client"
+        element={
+          <ProtectedRoute role="client">
+            <ClientLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<ClientHome />} />
+      </Route>
+
+      <Route
+        path="/technicien"
+        element={
+          <ProtectedRoute role="technicien">
+            <TechnicienLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<TechnicienHome />} />
+      </Route>
+
+      <Route path="*" element={<Navigate to="/login" replace />} />
+    </Routes>
+  );
+}
