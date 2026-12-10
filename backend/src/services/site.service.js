@@ -6,7 +6,6 @@ const listSitesByClient = (clientId) =>
   Site.find({ client: clientId })
     .populate('secteur', 'code libelle actif')
     .sort({ nom: 1 });
-
 const createSite = async (clientId, { nom, adresse, secteur, localisation }) => {
   const secteurDoc = await Secteur.findById(secteur);
   if (!secteurDoc || !secteurDoc.actif) {
