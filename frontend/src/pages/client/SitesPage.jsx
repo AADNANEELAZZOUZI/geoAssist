@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { fetchSites } from '../../services/siteService';
 import { fetchActiveSecteurs } from '../../services/secteurService';
-
+import { Link, useLocation } from 'react-router-dom';
 export default function SitesPage() {
   const [sites, setSites] = useState([]);
   const [secteurs, setSecteurs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const location = useLocation();
+  const successMessage = location.state?.message;
 
   useEffect(() => {
     let cancelled = false;
@@ -34,6 +36,8 @@ export default function SitesPage() {
   return (
     <>
       <h2>Mes sites</h2>
+      {successMessage && <p role="status" style={{ color: 'green' }}>{successMessage}</p>}
+      <Link to="/client/sites/nouveau">Créer un site</Link>
       {sites.length === 0 ? (
         <p>Vous n'avez encore aucun site.</p>
       ) : (

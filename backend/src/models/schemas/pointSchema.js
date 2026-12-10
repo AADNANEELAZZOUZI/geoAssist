@@ -1,11 +1,6 @@
 const mongoose = require('mongoose');
 
-const isValidCoordinates = (coordinates) =>
-  Array.isArray(coordinates) &&
-  coordinates.length === 2 &&
-  coordinates.every(Number.isFinite) &&
-  coordinates[0] >= -180 && coordinates[0] <= 180 &&
-  coordinates[1] >= -90 && coordinates[1] <= 90;    
+const { isValidCoordinates } = require('../../utils/geojson');    
 
 const pointSchema = new mongoose.Schema(
   {

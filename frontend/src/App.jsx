@@ -7,6 +7,7 @@ import ClientHome from './pages/client/ClientHome';
 import TechnicienHome from './pages/technicien/TechnicienHome';
 import SitesPage from './pages/client/SitesPage';
 import MapTestPage from './pages/client/MapTestPage';
+import SiteCreatePage from './pages/client/SiteCreatePage';
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
           </ProtectedRoute>
         }
       >
+        <Route path="sites/nouveau" element={<SiteCreatePage />} />
         <Route path="map-test" element={<MapTestPage />} />
         <Route index element={<ClientHome />} />
         <Route path="sites" element={<SitesPage />} />
