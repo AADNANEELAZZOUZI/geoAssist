@@ -10,6 +10,8 @@ import SitesPage from './pages/client/SitesPage';
 import MapTestPage from './pages/client/MapTestPage';
 import InterventionCreatePage from './pages/client/InterventionCreatePage';
 import SiteCreatePage from './pages/client/SiteCreatePage';
+import PositionPage from './pages/technicien/PositionPage';
+import { NavLink, Outlet } from 'react-router-dom';
 
 export default function App() {
   return (
@@ -47,6 +49,7 @@ export default function App() {
           </ProtectedRoute>
         }
       >
+        <Route path="position" element={<PositionPage />} />
         <Route index element={<TechnicienHome />} />
       </Route>
 
