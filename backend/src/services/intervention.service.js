@@ -5,7 +5,6 @@ const { STATUTS } = require('../constants/statuts');
 const Secteur = require('../models/Secteur');
 const technicienService = require('./technicien.service');
 
-
 const createIntervention = async (clientId, { titre, description, site }) => {
   const siteDoc = await Site.findOne({ _id: site, client: clientId }).populate('secteur', 'actif');
   if (!siteDoc) {
