@@ -10,6 +10,7 @@ export default function ClientLayout() {
         <nav style={{ display: 'flex', gap: '1rem' }}>
           <NavLink to="/client" end>Accueil</NavLink>
           <NavLink to="/client/sites">Mes sites</NavLink>
+          <NavLink to="/client/interventions/nouvelle">Signaler une panne</NavLink>
         </nav>
         <span>
           {user.nom} <button onClick={logout}>Se déconnecter</button>
