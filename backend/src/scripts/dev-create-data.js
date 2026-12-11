@@ -4,15 +4,18 @@ const connectDB = require('../config/db');
 const User = require('../models/User');
 const Secteur = require('../models/Secteur');
 const Site = require('../models/Site');
+const Intervention = require('../models/Intervention');
 
 const point = (longitude, latitude) => ({ type: 'Point', coordinates: [longitude, latitude] });
 
 (async () => {
   await connectDB();
+  await Intervention.init();
 
-  await Site.deleteMany({});
-  await Secteur.deleteMany({});
-  await User.deleteMany({ email: 'client2@geoassist.test' });
+await Intervention.deleteMany({});
+await Site.deleteMany({});
+await Secteur.deleteMany({});
+await User.deleteMany({ email: 'client2@geoassist.test' });
 
   const client1 = await User.findOne({ email: 'client1@geoassist.test' });
   const client2 = await User.create({
