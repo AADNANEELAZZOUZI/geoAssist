@@ -1,3 +1,4 @@
+
 import { Navigate, Route, Routes } from 'react-router-dom';
 import ProtectedRoute from './components/ProtectedRoute';
 import LoginPage from './pages/LoginPage';
@@ -8,7 +9,7 @@ import TechnicienHome from './pages/technicien/TechnicienHome';
 import SitesPage from './pages/client/SitesPage';
 import MapTestPage from './pages/client/MapTestPage';
 import InterventionCreatePage from './pages/client/InterventionCreatePage';
-
+import SiteCreatePage from './pages/client/SiteCreatePage';
 
 export default function App() {
   return (
@@ -23,7 +24,16 @@ export default function App() {
           </ProtectedRoute>
         }
       >
-        <Route path="interventions/nouvelle" element={<InterventionCreatePage />} />
+        <Route
+          path="interventions/nouvelle"
+          element={<InterventionCreatePage />}
+        />
+
+        <Route
+          path="sites/nouveau"
+          element={<SiteCreatePage />}
+        />
+
         <Route path="map-test" element={<MapTestPage />} />
         <Route index element={<ClientHome />} />
         <Route path="sites" element={<SitesPage />} />
