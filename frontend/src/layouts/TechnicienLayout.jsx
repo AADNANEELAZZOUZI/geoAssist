@@ -10,6 +10,7 @@ export default function TechnicienLayout() {
         <nav style={{ display: 'flex', gap: '1rem' }}>
         <NavLink to="/technicien" end>Accueil</NavLink>
         <NavLink to="/technicien/position">Position et disponibilité</NavLink>
+        <NavLink to="/technicien/recherche">Rechercher</NavLink>
         </nav>
         <span>
           {user.nom} <button onClick={logout}>Se déconnecter</button>
