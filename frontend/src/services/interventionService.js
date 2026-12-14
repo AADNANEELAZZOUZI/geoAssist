@@ -5,3 +5,6 @@ export const createIntervention = (data) =>
 
 export const searchNearbyInterventions = (rayon) =>
   apiRequest(`/interventions/proches?rayon=${encodeURIComponent(rayon)}`);
+
+export const takeIntervention = (id, rayon) =>
+  apiRequest(`/interventions/${id}/prise-en-charge`, { method: 'PATCH', body: { rayon } });
