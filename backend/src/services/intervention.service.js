@@ -1,7 +1,7 @@
 const Intervention = require('../models/Intervention');
 const Site = require('../models/Site');
 const AppError = require('../utils/AppError');
-const { STATUTS } = require('../constants/statuts');
+const { STATUTS, TRANSITIONS } = require('../constants/statuts');
 const Secteur = require('../models/Secteur');
 const technicienService = require('./technicien.service');
 
@@ -112,5 +112,49 @@ const takeIntervention = async (technicienId, interventionId, rayonKm) => {
   throw new AppError('Cette intervention est hors du rayon indiqué', 400);
 };
 
-module.exports = { createIntervention, findNearby, takeIntervention };
+const listMissions = (technicienId, { statut, secteur }) => {
+  const filter = { technicien: technicienId };
+  if (statut) filter.statut = statut;
+  if (secteur) filter.secteur = secteur;
 
+  return Intervention.find(filter)
+    .select('-historique -notes')
+    .populate('site', 'nom adresse')
+    .populate('secteur', 'code libelle actif')
+    .sort({ dateCreation: -1 });
+};
+
+const changeStatus = async (technicienId, interventionId, cible) => {
+  const depart = TRANSITIONS[cible];
+  const now = new Date();
+
+  const set = { statut: cible };
+  if (cible === STATUTS.TERMINEE) {
+    set.dateCloture = now;
+  }
+
+  const updated = await Intervention.findOneAndUpdate(
+    { _id: interventionId, technicien: technicienId, statut: depart },
+    {
+      $set: set,
+      $push: { historique: { statut: cible, acteur: technicienId, date: now } },
+    },
+    { new: true }
+  )
+    .select('-notes')
+    .populate('site', 'nom adresse')
+    .populate('secteur', 'code libelle actif');
+
+  if (updated) return updated;
+
+  const existing = await Intervention.findById(interventionId).select('statut technicien');
+  if (!existing) {
+    throw new AppError('Intervention introuvable', 404);
+  }
+  if (!existing.technicien || String(existing.technicien) !== String(technicienId)) {
+    throw new AppError("Seul le technicien affecté peut modifier cette intervention", 403);
+  }
+  throw new AppError(`Transition invalide : de ${existing.statut} vers ${cible}`, 409);
+};
+
+module.exports = { createIntervention, findNearby, takeIntervention, listMissions, changeStatus };

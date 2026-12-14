@@ -26,6 +26,16 @@ const takeIntervention = asyncHandler(async (req, res) => {
 
   res.status(200).json({ intervention });
 });
+const getMissions = asyncHandler(async (req, res) => {
+  const { statut, secteur } = req.query;
+  const interventions = await interventionService.listMissions(req.user.id, { statut, secteur });
+  res.status(200).json({ interventions });
+});
 
-module.exports = { createIntervention, getNearby, takeIntervention };
+const changeStatus = asyncHandler(async (req, res) => {
+  const intervention = await interventionService.changeStatus(req.user.id, req.params.id, req.body.statut);
+  res.status(200).json({ intervention });
+});
+
+module.exports = { createIntervention, getNearby, takeIntervention, getMissions, changeStatus };
 
