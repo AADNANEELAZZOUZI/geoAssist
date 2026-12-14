@@ -15,5 +15,17 @@ const getNearby = asyncHandler(async (req, res) => {
   const interventions = await interventionService.findNearby(req.user.id, rayon);
   res.status(200).json({ rayon, interventions });
 });
+const takeIntervention = asyncHandler(async (req, res) => {
+  const rayon = Number(req.body.rayon);
 
-module.exports = { createIntervention, getNearby };
+  const intervention = await interventionService.takeIntervention(
+    req.user.id,
+    req.params.id,
+    rayon
+  );
+
+  res.status(200).json({ intervention });
+});
+
+module.exports = { createIntervention, getNearby, takeIntervention };
+

@@ -4,6 +4,7 @@ const authorizeRoles = require('../middlewares/role.middleware');
 const validateCreateIntervention = require('../middlewares/validateCreateIntervention');
 const interventionController = require('../controllers/intervention.controller');
 const validateRayon = require('../middlewares/validateRayon');
+const validateTakeIntervention = require('../middlewares/validateTakeIntervention');
 
 const router = express.Router();
 
@@ -20,6 +21,13 @@ router.get(
   authorizeRoles('technicien'),
   validateRayon,
   interventionController.getNearby
+);
+router.patch(
+  '/:id/prise-en-charge',
+  authenticate,
+  authorizeRoles('technicien'),
+  validateTakeIntervention,
+  interventionController.takeIntervention
 );
 
 module.exports = router;

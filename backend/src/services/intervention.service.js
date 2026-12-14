@@ -21,7 +21,7 @@ const createIntervention = async (clientId, { titre, description, site }) => {
     client: clientId,
     site: siteDoc._id,
     secteur: siteDoc.secteur._id,
-    localisation: { type: 'Point', coordinates: [...siteDoc.localisation.coordinates] }, // copie
+    localisation: { type: 'Point', coordinates: [...siteDoc.localisation.coordinates] },
     statut: STATUTS.A_PRENDRE_EN_CHARGE,
     dateCreation: now,
     historique: [{ statut: STATUTS.A_PRENDRE_EN_CHARGE, acteur: clientId, date: now }],
@@ -42,9 +42,9 @@ const findNearby = async (technicienId, rayonKm) => {
       $geoNear: {
         near: { type: 'Point', coordinates: [...technicien.localisation.coordinates] },
         distanceField: 'distanceMetres',
-        maxDistance: rayonKm * 1000,                       // rayon choisi, en mètres
+        maxDistance: rayonKm * 1000,
         spherical: true,
-        query: { statut: STATUTS.A_PRENDRE_EN_CHARGE },    // exclut affectée, en cours, terminée
+        query: { statut: STATUTS.A_PRENDRE_EN_CHARGE },
       },
     },
     { $limit: MAX_RESULTS },
@@ -67,5 +67,50 @@ const findNearby = async (technicienId, rayonKm) => {
   return Intervention.aggregate(pipeline);
 };
 
-module.exports = { createIntervention, findNearby };
+const EARTH_RADIUS_KM = 6378.1;
+
+const takeIntervention = async (technicienId, interventionId, rayonKm) => {
+  const technicien = await technicienService.verifyEligibility(technicienId);
+
+  let updated;
+  try {
+    updated = await Intervention.findOneAndUpdate(
+      {
+        _id: interventionId,
+        statut: STATUTS.A_PRENDRE_EN_CHARGE,
+        localisation: {
+          $geoWithin: {
+            $centerSphere: [[...technicien.localisation.coordinates], rayonKm / EARTH_RADIUS_KM],
+          },
+        },
+      },
+      {
+        $set: { statut: STATUTS.AFFECTEE, technicien: technicienId },
+        $push: { historique: { statut: STATUTS.AFFECTEE, acteur: technicienId, date: new Date() } },
+      },
+      { new: true }
+    ).populate([
+      { path: 'site', select: 'nom adresse localisation' },
+      { path: 'secteur', select: 'code libelle' },
+    ]);
+  } catch (err) {
+    if (err.code === 11000 && err.keyPattern?.technicien) {
+      throw new AppError('Vous avez déjà une mission active', 403);
+    }
+    throw err;
+  }
+
+  if (updated) return updated;
+
+  const existing = await Intervention.findById(interventionId).select('statut');
+  if (!existing) {
+    throw new AppError('Intervention introuvable', 404);
+  }
+  if (existing.statut !== STATUTS.A_PRENDRE_EN_CHARGE) {
+    throw new AppError('Cette intervention a déjà été prise en charge', 409);
+  }
+  throw new AppError('Cette intervention est hors du rayon indiqué', 400);
+};
+
+module.exports = { createIntervention, findNearby, takeIntervention };
 

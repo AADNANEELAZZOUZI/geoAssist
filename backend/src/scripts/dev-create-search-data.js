@@ -64,7 +64,7 @@ const ensureTechnicien = async (email, nom) => {
   await createCase({ km: 1, statut: STATUTS.AFFECTEE, technicien: tech2 });
   await createCase({ km: 1.5, statut: STATUTS.EN_COURS, technicien: tech3 });
   await createCase({ km: 2.5, statut: STATUTS.TERMINEE, technicien: tech1 }); 
-
+  await ensureTechnicien('tech4@geoassist.test', 'Technicien Quatre');
   console.log('Données de recherche créées');
   await mongoose.disconnect();
 })();
