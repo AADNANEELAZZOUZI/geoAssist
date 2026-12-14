@@ -11,6 +11,7 @@ export default function TechnicienLayout() {
         <NavLink to="/technicien" end>Accueil</NavLink>
         <NavLink to="/technicien/position">Position et disponibilité</NavLink>
         <NavLink to="/technicien/recherche">Rechercher</NavLink>
+        <NavLink to="/technicien/missions">Mes missions</NavLink>
         </nav>
         <span>
           {user.nom} <button onClick={logout}>Se déconnecter</button>

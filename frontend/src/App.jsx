@@ -12,6 +12,7 @@ import InterventionCreatePage from './pages/client/InterventionCreatePage';
 import SiteCreatePage from './pages/client/SiteCreatePage';
 import PositionPage from './pages/technicien/PositionPage';
 import SearchPage from './pages/technicien/SearchPage';
+import MissionsPage from './pages/technicien/MissionsPage';
 
 export default function App() {
   return (
@@ -49,6 +50,7 @@ export default function App() {
           </ProtectedRoute>
         }
       >
+        <Route path="missions" element={<MissionsPage />} />
         <Route path="recherche" element={<SearchPage />} />
         <Route path="position" element={<PositionPage />} />
         <Route index element={<TechnicienHome />} />
