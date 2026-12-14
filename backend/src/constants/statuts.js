@@ -7,4 +7,9 @@ const STATUTS = {
 
 const STATUT_VALUES = Object.values(STATUTS);
 
-module.exports = { STATUTS, STATUT_VALUES };
+const TRANSITIONS = {
+  [STATUTS.EN_COURS]: STATUTS.AFFECTEE,
+  [STATUTS.TERMINEE]: STATUTS.EN_COURS,
+};
+
+module.exports = { STATUTS, STATUT_VALUES, TRANSITIONS };
